@@ -1,0 +1,27 @@
+from pathlib import Path
+from torchvision.datasets import GTSRB
+
+GTSRB_NAMES = [
+    "Speed limit (20 km/h)", "Speed limit (30 km/h)", "Speed limit (50 km/h)",
+    "Speed limit (60 km/h)", "Speed limit (70 km/h)", "Speed limit (80 km/h)",
+    "End of speed limit (80 km/h)", "Speed limit (100 km/h)", "Speed limit (120 km/h)",
+    "No passing", "No passing for vehicles over 3.5 metric tons",
+    "Right-of-way at next intersection", "Priority road", "Yield", "Stop", "No vehicles",
+    "Vehicles over 3.5 metric tons prohibited", "No entry", "General caution",
+    "Dangerous curve to the left", "Dangerous curve to the right", "Double curve",
+    "Bumpy road", "Slippery road", "Road narrows on the right", "Road work",
+    "Traffic signals", "Pedestrians", "Children crossing", "Bicycles crossing",
+    "Beware of ice/snow", "Wild animals crossing", "End of speed and passing limits",
+    "Turn right ahead", "Turn left ahead", "Ahead only", "Go straight or right",
+    "Go straight or left", "Keep right", "Keep left", "Roundabout mandatory",
+    "End of no passing", "End of no passing by vehicles over 3.5 metric tons",
+]
+
+
+def load_samples(root: str | Path, split: str, download: bool = True) -> list[tuple[str, int]]:
+    """Return stable (absolute image_path, original_class_id) tuples."""
+    dataset = GTSRB(root=str(root), split=split, download=download)
+    samples = sorted([(str(Path(p).resolve()), int(y)) for p, y in dataset._samples])
+    if not samples:
+        raise ValueError(f"Empty GTSRB {split} split at {root}")
+    return samples
