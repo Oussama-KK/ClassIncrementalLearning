@@ -6,7 +6,7 @@ When a classifier learns to recognize new classes, its accuracy on previously le
 
 This project investigates catastrophic forgetting in traffic sign recognition using a pretrained ResNet-18. The model first learns to recognize 13 sign classes. Five new classes are then introduced at each task until the model must distinguish all 43.
 
-We compare four training approaches. **Fine-Tuning** updates the model using only examples from the new classes. **Rehearsal** combines these new examples with a small set of stored images from earlier classes. **Rehearsal with Knowledge Distillation** also encourages the updated model to preserve the previous model’s predictions for earlier classes. Finally, the **All Seen baseline** trains a fresh pretrained model at each stage using all available examples from both old and new classes. This baseline helps us assess how much accuracy can be retained when access to past examples is limited.
+We compare four training approaches. **Fine-Tuning** updates the model using only examples from the new classes. **Rehearsal** combines these new examples with a small set of stored images from earlier classes. **Rehearsal with Knowledge Distillation** also encourages the updated model to preserve the previous model’s predictions for earlier classes. Finally, the **All Seen baseline** trains a fresh pretrained model at each stage using all available examples from both old and new classes. 
 
 ## 2. Dataset and Experimental Setup
 
